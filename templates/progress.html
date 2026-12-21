@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Progress | Study{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h1>My Progress</h1>
+        <p>Track your productivity and achievements.</p>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total Tasks</p>
+            <h2>{{ total_tasks }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Completed Tasks</p>
+            <h2>{{ completed_tasks }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending Tasks</p>
+            <h2>{{ pending_tasks }}</h2>
+        </div>
+
+    </div>
+
+    <div class="card full-card">
+
+        <h2>Overall Completion</h2>
+
+        <div class="progress-info">
+            <span>Task Progress</span>
+            <strong>{{ progress }}%</strong>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill"
+                 style="width: {{ progress }}%;">
+            </div>
+        </div>
+
+        <p>{{ completed_tasks }} out of {{ total_tasks }} tasks completed.</p>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,7 @@
+@"
+venv/
+__pycache__/
+*.pyc
+productivity.db
+app_backup.py
+"@ | Set-Content .gitignore

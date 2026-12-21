@@ -1,0 +1,48 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Study{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h1>My Dashboard</h1>
+        <p>Welcome back! Let's make today productive.</p>
+    </div>
+    <div class="profile">S</div>
+</header>
+
+<div class="container">
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total Tasks</p>
+            <h2>{{ total_tasks }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Completed Tasks</p>
+            <h2>{{ completed_tasks }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending Tasks</p>
+            <h2>{{ pending_tasks }}</h2>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h2>Welcome to Your Workspace</h2>
+        <p>Organize your work and make every study session count.</p>
+
+        <a href="/tasks">Manage Tasks →</a>
+        <br><br>
+        <a href="/planner">Plan Your Studies →</a>
+    </div>
+
+</div>
+
+{% endblock %}

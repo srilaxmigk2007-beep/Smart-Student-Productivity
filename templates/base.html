@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Study Productivity{% endblock %}</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <h2 class="logo">STUDY<span>.</span></h2>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <nav>
+            <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">
+                ▦ Dashboard
+            </a>
+
+            <a href="/tasks" class="nav-link {% if request.path == '/tasks' %}active{% endif %}">
+                ✓ My Tasks
+            </a>
+
+            <a href="/planner" class="nav-link {% if request.path == '/planner' %}active{% endif %}">
+                ▤ Study Planner
+            </a>
+
+            <a href="/progress" class="nav-link {% if request.path == '/progress' %}active{% endif %}">
+                ▥ My Progress
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Stay focused.</p>
+            <small>Small steps. Big achievements.</small>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+
+{% extends "base.html" %}
+
+{% block title %}Study Planner | Study{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h1>Study Planner</h1>
+        <p>Plan your study sessions.</p>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="card full-card">
+
+        <h2>Create Study Session</h2>
+
+        <form method="POST">
+
+            <input type="text"
+                   name="subject"
+                   placeholder="Enter subject name"
+                   required>
+
+            <input type="date"
+                   name="study_date"
+                   required>
+
+            <input type="number"
+                   name="duration"
+                   placeholder="Duration in minutes"
+                   min="1"
+                   required>
+
+            <button type="submit">+ Add Study Session</button>
+
+        </form>
+
+        <h2>Your Study Sessions</h2>
+
+        <ul>
+
+            {% for session in study_sessions %}
+
+            <li>
+                <strong>{{ session.subject }}</strong>
+
+                <p>Date: {{ session.study_date }}</p>
+
+                <p>Duration: {{ session.duration }} minutes</p>
+
+                <a href="/delete-study/{{ session.id }}"
+                   class="delete-link">
+                    Delete Session
+                </a>
+            </li>
+
+            {% else %}
+
+            <li>No study sessions planned yet.</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+</div>
+
+{% endblock %}

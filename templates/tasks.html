@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Tasks | Study{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h1>My Tasks</h1>
+        <p>Organize your daily activities.</p>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="card full-card">
+
+        <h2>Add a New Task</h2>
+
+        <form method="POST">
+            <input type="text"
+                   name="task"
+                   placeholder="Enter your task..."
+                   required>
+
+            <button type="submit">+ Add Task</button>
+        </form>
+
+        <h2>Your Task List</h2>
+
+        <ul>
+            {% for task in tasks %}
+            <li>
+                {% if task.completed %}
+                    <del>{{ task.name }}</del>
+                    <span>Completed ✓</span>
+                {% else %}
+                    {{ task.name }}
+
+                    <a href="/complete/{{ task.id }}">
+                        <button type="button">Complete</button>
+                    </a>
+                {% endif %}
+
+                <a href="/delete-task/{{ task.id }}"
+                   class="delete-link">
+                    Delete
+                </a>
+            </li>
+
+            {% else %}
+            <li>No tasks added yet.</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+</div>
+
+{% endblock %}
